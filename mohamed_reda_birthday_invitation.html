@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohamed Reda — Birthday Invitation</title>
+<style>
+:root{--wine:#390612;--wine2:#170309;--gold:#e8c477;--cream:#fff0cf}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at top,#4c0b1a,#100207 72%);color:var(--cream);font-family:Georgia,serif}
+.wrap{width:min(100%,520px);text-align:center}
+.hint{color:#e8c477;letter-spacing:.12em;font:12px Arial,sans-serif;margin-bottom:14px}
+.envelope{position:relative;width:min(88vw,390px);height:250px;margin:0 auto 22px;cursor:pointer;perspective:900px;filter:drop-shadow(0 18px 24px #0009)}
+.env-back{position:absolute;inset:0;background:linear-gradient(145deg,#75152a,#310511);border:2px solid var(--gold);border-radius:8px}
+.letter{position:absolute;left:7%;width:86%;height:91%;bottom:4%;padding:20px 12px;background:#fff3d9;color:#4a0b18;border:1px solid #d5ae61;transition:transform 1s ease,bottom 1s ease;z-index:2;display:grid;align-content:center;gap:8px}
+.letter strong{font-size:clamp(25px,7vw,36px);font-style:italic;color:#77172b}
+.letter span{font:12px Arial,sans-serif;letter-spacing:.12em}
+.flap{position:absolute;inset:0;background:linear-gradient(135deg,#8b1c34,#4a0a19);clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top;transition:transform .85s ease;z-index:4;border-top:2px solid var(--gold)}
+.front{position:absolute;inset:0;background:linear-gradient(35deg,#4b0a1a,#74162b);clip-path:polygon(0 100%,0 0,50% 58%,100% 0,100% 100%);z-index:3}
+.seal{position:absolute;z-index:5;left:50%;top:58%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#f5d994,#b77b28);color:#4a0b18;border:2px solid #fff0c5;font-size:25px;transition:opacity .4s;box-shadow:0 2px 8px #0008}
+.open .flap{transform:rotateX(180deg);z-index:1}
+.open .letter{transform:translateY(-115px);bottom:0}
+.open .seal{opacity:0}
+.card{display:none;max-width:440px;margin:12px auto 0;padding:28px 22px;border:1px solid var(--gold);border-radius:18px;background:linear-gradient(150deg,#3b0713eF,#160208f5);box-shadow:0 14px 40px #0008}
+.open~.card{display:block;animation:appear .8s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
+.crown{font-size:30px;color:var(--gold)}
+h1{font-size:clamp(35px,9vw,54px);font-style:italic;color:var(--gold);margin:10px 0}
+.subtitle{font-size:23px;margin:0 0 18px}
+.detail{margin:12px 0;font-size:18px}
+.note{font-style:italic;line-height:1.5}
+button{border:1px solid var(--gold);border-radius:30px;padding:13px 22px;margin:16px 5px 0;background:var(--gold);color:#35101a;font-weight:bold;font-size:15px;cursor:pointer}
+button.secondary{background:transparent;color:var(--cream)}
+footer{font:11px Arial,sans-serif;color:#c9a66b;margin-top:18px}
+@media(max-height:650px){.envelope{height:210px}.open .letter{transform:translateY(-95px)}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="hint">A SPECIAL INVITATION · TAP THE ENVELOPE</div>
+<div class="envelope" id="env" role="button" tabindex="0" aria-label="Open the invitation">
+ <div class="env-back"></div>
+ <div class="letter"><span>YOU ARE INVITED TO</span><strong>Mohamed Reda</strong><span>BIRTHDAY CELEBRATION</span></div>
+ <div class="flap"></div><div class="front"></div><div class="seal">✦</div>
+</div>
+<section class="card" id="card">
+<div class="crown">♛</div>
+<div class="hint">YOU'RE INVITED</div>
+<h1>Mohamed Reda</h1>
+<p class="subtitle">Birthday Party</p>
+<p class="note">Let's celebrate a special day together.<br>Your presence will make it even brighter!</p>
+<p class="detail">✧ <b>DATE</b> ✧<br>6 September 2027</p>
+<p class="detail">Location: To be announced</p>
+<p class="note">Can't wait to celebrate with you!</p>
+<button id="share">Share invitation</button>
+<button class="secondary" id="again">Close envelope</button>
+</section>
+<footer>Made with love · Burgundy & Gold</footer>
+</main>
+<script>
+const env=document.getElementById('env'), card=document.getElementById('card');
+function toggle(){env.classList.toggle('open');}
+env.addEventListener('click',toggle);
+env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});
+document.getElementById('again').addEventListener('click',()=>env.classList.remove('open'));
+document.getElementById('share').addEventListener('click',async()=>{
+ const text='You are invited to Mohamed Reda’s Birthday Party on 6 September 2027! 🎂✨';
+ if(navigator.share){try{await navigator.share({title:'Mohamed Reda — Birthday Invitation',text,url:location.href});}catch(e){}}
+ else if(navigator.clipboard){await navigator.clipboard.writeText(text+' '+location.href);alert('Invitation text and link copied.');}
+ else {prompt('Copy this invitation:',text+' '+location.href);}
+});
+</script>
+</body>
+</html>
